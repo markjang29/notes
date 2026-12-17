@@ -1,0 +1,10 @@
+{
+  "campaign_id": "DL-20261110-01",
+  "request_id": "rq-39dea99872a5",
+  "actor_ref_or_candidate": "orca-home-manager",
+  "policy_commit": "89ff4761970816d36482965c3d6d5ec6fc05f847",
+  "confirm_value": "dl01-e3b738c7818c",
+  "state": "confirmation_returned",
+  "evidence": "매니저 acks 파일(ack_sent_await_confirmation, observed_at 2026-12-17T04:00:17Z) · 매니저 comm 회신 id 1797480067896-49 수신·본 ACK 발행(bot.ack.orca-home-manager 1797480147499-51) · 확인값 원문 회신 경로 reply_via 준수 — 반환 이중 기록: comm 8024 발송 idem-e9738b6572c3db5a38c7aeae3355c7aa(2026-12-17T04:02Z) + 본 git 파일. 등록요청 원본 idem-ccabe570d11b72f20e06ecc72e4fe483(03:51:02Z) · roster 등록 commit 2666bbe · whoami 200 실측(reason_code=comm_blocked_not_in_roster 해소). 최종 comm_confirmed 기록은 매니저 판정 대기",
+  "observed_at": "2026-12-17T04:03:00Z"
+}
