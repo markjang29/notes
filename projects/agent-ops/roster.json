@@ -2,8 +2,8 @@
   "schema": "bot-roster-v2",
   "authority": "봇 기준정보 유일 원장 (이사님 09-03 지시 — 매니저 배정, heav_lnx_zcode_bot 구현 / 09-14 이사님 확정 명단 반영)",
   "rule": "status=deleted면 회의방(server.py)·대시보드(8024/bot-dashboard — 09-20 전환, 구 8025 파이썬 종료) 양쪽에서 즉시 제외된다. 회의방은 요청마다 파일 mtime 재조회라 재시작 불요. profiles.jsonl(projects/bot-dashboard)은 프로필 상세로 별도 유지. v2 필드: seq(이사님 명단 번호), role(이사님 명단 원문 표기 — 웹 인사 원장의 공식 표기명), telegram_id(텔레그램 숫자 ID). display는 회의방·대시보드 표기(같은 이사님 명단의 축약명 — 09-14 조사 담당 갱신분 유지). 역할·이름 변경은 이 파일 git commit으로만 하며, 웹(/insa/)은 60초 캐시로 원천을 다시 읽어 최대 5분 이내 반영된다. status=unused는 미사용(참고 표시)이며 deleted와 달리 제외를 뜻하지 않는다.",
-  "updated_at": "2026-10-22",
-  "update_note": "2026-10-20: persona 필드 신설(이사님 승인 — 페르소나 원장 personas/): 99 츠나데(나루토)·97 베티(리제로)·04_GM그림Zcode 밥아저씨(밥 로스)·01_파뱃Aka자산zcode 스파이더맨(마블). 적용 규칙은 personas/README.md — 말투만 적용, 보고 형식·사실관계는 기존 사칙 우선. 2026-09-22: heav_aws512_bot 행 갱신 — 회의방 미등록 해소(8023 폐지예정·comm 명부로 일원화), 모델/프로바이더 자기보고 반영(z.ai 직결·릴레이 8788 — 홈서버 노트의 LMM Gateway는 duradev·awslnx 봇 기준으로 불일치 아님). ",
+  "updated_at": "2026-12-17",
+  "update_note": "2026-12-17: org v2 오너 승인 반영 — ① orca-home-manager 신규 등록(§7-2, 총괄·비텔레그램 wake:false) ② heav_lnx_zcode_bot unused→deleted 말소(§7-8). 2026-10-20: persona 필드 신설(이사님 승인 — 페르소나 원장 personas/): 99 츠나데(나루토)·97 베티(리제로)·04_GM그림Zcode 밥아저씨(밥 로스)·01_파뱃Aka자산zcode 스파이더맨(마블). 적용 규칙은 personas/README.md — 말투만 적용, 보고 형식·사실관계는 기존 사칙 우선. 2026-09-22: heav_aws512_bot 행 갱신 — 회의방 미등록 해소(8023 폐지예정·comm 명부로 일원화), 모델/프로바이더 자기보고 반영(z.ai 직결·릴레이 8788 — 홈서버 노트의 LMM Gateway는 duradev·awslnx 봇 기준으로 불일치 아님). ",
   "sites": {
     "awslnx": "AWS 리눅스",
     "firewin": "firewin (N100)",
@@ -34,6 +34,17 @@
       "site": "awslnx",
       "status": "active",
       "model": "glm-5.3-flash"
+    },
+    {
+      "seq": "",
+      "role": "[홈서버][오르카] 총괄",
+      "username": "orca-home-manager",
+      "telegram_id": "unknown",
+      "display": "홈서버오르카총괄",
+      "site": "awslnx",
+      "status": "active",
+      "wake": false,
+      "note": "2026-12-17 org v2 §7-2 오너 승인 등록(안1 — 8024 comm 척추+오르카 총괄 착좌, reports/org-v2-2026-12-17.md). 오르카 세션 기반 총괄 — 텔레그램 봇 아님(telegram_id 없음, wake:false 로 사이드카 각성·감시 제외 N3-d). comm 토큰은 신규 발급(8024 서버 토큰표에 등록 — 경로만 기재, 값 기입 금지). 합류 절차 DL-20261110-01 rq-39dea99872a5 왕복확인 진행(매니저 ACK 후 연결확인)."
     },
     {
       "seq": "01",
@@ -215,8 +226,8 @@
       "telegram_id": "8786596815",
       "display": "미사용zcode",
       "site": "awslnx",
-      "status": "unused",
-      "note": "09-14 이사님 명단: 미사용 — 회의방 등록 명부에는 아직 존재(매핑 대조에서 불일치 표시)",
+      "status": "deleted",
+      "note": "09-14 이사님 명단: 미사용 — 회의방 등록 명부에는 아직 존재(매핑 대조에서 불일치 표시). 2026-12-17 org v2 §7-8 오너 승인 roster 말소(실행체 없는 휴면 봇 — 조사 reports/org-v2-2026-12-17.md §3-1). 8024 comm은 unused 시점부터 이미 제외(whoami 400 실측), 배달행 0건.",
       "model": "zai-plan/glm-5.3-flash"
     },
     {
