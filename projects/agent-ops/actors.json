@@ -1,7 +1,7 @@
 {
   "schema": "agent-registry-v1",
-  "version": 10,
-  "updated_at": "2026-09-09T18:53:21+09:00",
+  "version": 11,
+  "updated_at": "2026-12-17T13:30:00+09:00",
   "authority": "notes/projects/agent-ops/actors.json",
   "actors": [
     {
@@ -561,6 +561,57 @@
         "project": "RELAY",
         "component": "n100:zcode",
         "relay_stages": "5-구현 (이사님 직접 지시 한정)"
+      }
+    },
+    {
+      "actor_id": "orca-home-manager",
+      "display_name": "홈서버오르카총괄",
+      "kind": "agent",
+      "location": "aws",
+      "providers": [
+        "claude",
+        "z.ai"
+      ],
+      "runtime_accounting": {
+        "client_surface": "claude",
+        "usage_pool": "z.ai",
+        "usage_source": "runtime_measured_only"
+      },
+      "role": "home_orchestrator",
+      "persona": "오르카 세션으로 과제를 분해·파견하고 worker 결과를 수합해 보고하는 홈서버 총괄 (텔레그램 봇 아님 — roster wake:false)",
+      "transport": {
+        "kind": "comm_8024",
+        "address": "@orca-home-manager (8024 comm — 토큰은 서버 토큰표 관리, 값 기입 금지)"
+      },
+      "repo_ids": [
+        "notes",
+        "matrix-home"
+      ],
+      "required_refs": [
+        "notes:principles/delegation-loop.md",
+        "notes:principles/telegram-comm-protocol-v1.md",
+        "notes:projects/agent-ops/enrollment/README.md"
+      ],
+      "capabilities": [
+        "orchestrate_dispatch",
+        "report",
+        "comm_send_8024",
+        "repo_read",
+        "repo_write",
+        "git_commit",
+        "git_push"
+      ],
+      "forbidden": [
+        "telegram_to_human",
+        "unapproved_dispatch",
+        "invent_completion"
+      ],
+      "identity_status": "runtime_verified",
+      "ack_status": "comm_confirmed",
+      "jira": {
+        "project": "RELAY",
+        "component": "(없음 — 오르카 총괄은 relay stage 밖, 세션 파견 체계)",
+        "relay_stages": "세션 파견·수합 (relay 단계 밖)"
       }
     }
   ]
